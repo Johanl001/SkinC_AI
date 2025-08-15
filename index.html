@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ScinC AI</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; text-align: center; padding: 50px; }
+        input, button { padding: 10px; font-size: 16px; }
+        button { background: #333; color: white; border: none; cursor: pointer; }
+        button:hover { background: #555; }
+    </style>
+</head>
+<body>
+    <h1>ScinC AI</h1>
+    <input id="userInput" placeholder="Enter text..." />
+    <button onclick="sendRequest()">Submit</button>
+    <p id="result"></p>
+
+    <script>
+        async function sendRequest() {
+            const text = document.getElementById("userInput").value;
+            const response = await fetch("/predict", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ text })
+            });
+            const data = await response.json();
+            document.getElementById("result").innerText = data.result;
+        }
+    </script>
+</body>
+</html>
